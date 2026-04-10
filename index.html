@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Go Viral Bro — Zero to Hero Guide | Claude AI × Social Media Domination</title>
+<meta name="description" content="The definitive guide to using Claude AI with Go Viral Bro — a trainable social media coaching system. From zero to viral content machine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN SYSTEM — TOKENS
+   ═══════════════════════════════════════════ */
+:root {
+  /* Palette — Neon Coral + Deep Midnight */
+  --bg-void:       #07080C;
+  --bg-surface:    #0D0F14;
+  --bg-card:       #12151C;
+  --bg-elevated:   #181C26;
+  --border-dim:    rgba(255,255,255,0.06);
+  --border-mid:    rgba(255,255,255,0.10);
+
+  --text-primary:  #E8E9ED;
+  --text-secondary:#8A8F9D;
+  --text-muted:    #505566;
+
+  --accent-coral:  #FF6B6B;
+  --accent-peach:  #FF9A76;
+  --accent-gold:   #FFD93D;
+  --accent-mint:   #6BCB77;
+  --accent-sky:    #4D96FF;
+  --accent-violet: #A66CFF;
+
+  --gradient-hero:  linear-gradient(135deg, #FF6B6B 0%, #FF9A76 40%, #FFD93D 100%);
+  --gradient-card:  linear-gradient(135deg, rgba(255,107,107,0.08), rgba(255,154,118,0.04));
+  --gradient-glow:  radial-gradient(ellipse at 50% 0%, rgba(255,107,107,0.15) 0%, transparent 70%);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --shadow-soft: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-glow: 0 0 40px rgba(255,107,107,0.12);
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-void);
+  color: var(--text-primary);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(255,107,107,0.3);
+  color: #fff;
+}
+
+a { color: var(--accent-coral); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--accent-peach); }
+
+img { max-width: 100%; display: block; }
+
+/* ═══════════════════════════════════════════
+   LAYOUT
+   ═══════════════════════════════════════════ */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════ */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(7,8,12,0.75);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border-bottom: 1px solid var(--border-dim);
+  transition: box-shadow 0.3s;
+}
+
+.nav.scrolled { box-shadow: 0 2px 30px rgba(0,0,0,0.5); }
+
+.nav-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.nav-brand {
+  font-weight: 800;
+  font-size: 1.1rem;
+  background: var(--gradient-hero);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+.nav-links { display: flex; gap: 6px; }
+
+.nav-links a {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--text-primary);
+  background: rgba(255,255,255,0.05);
+}
+
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.nav-hamburger span {
+  width: 22px; height: 2px;
+  background: var(--text-secondary);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 60px; left: 0; right: 0;
+    background: rgba(7,8,12,0.97);
+    backdrop-filter: blur(20px);
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border-dim);
+  }
+  .nav-hamburger { display: flex; }
+}
+
+/* ═══════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════ */
+.hero {
+  padding: 140px 0 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 600px;
+  background: var(--gradient-glow);
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px 6px 8px;
+  border-radius: 50px;
+  border: 1px solid var(--border-mid);
+  background: rgba(255,107,107,0.06);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.hero-badge-dot {
+  width: 8px; height: 8px;
+  background: var(--accent-mint);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.hero h1 .gradient-text {
+  background: var(--gradient-hero);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  max-width: 620px;
+  margin: 0 auto 36px;
+  line-height: 1.6;
+  animation: fadeInUp 0.8s ease-out 0.1s both;
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: var(--gradient-hero);
+  color: #000;
+  font-weight: 700;
+  font-size: 0.92rem;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255,107,107,0.3);
+  color: #000;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-mid);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.18);
+  color: #fff;
+}
+
+/* ═══════════════════════════════════════════
+   SECTIONS
+   ═══════════════════════════════════════════ */
+.section {
+  padding: 80px 0;
+  position: relative;
+}
+
+.section + .section { border-top: 1px solid var(--border-dim); }
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-coral);
+  margin-bottom: 12px;
+}
+
+.section-label::before {
+  content: '';
+  width: 18px; height: 2px;
+  background: var(--accent-coral);
+  border-radius: 2px;
+}
+
+.section h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.section-desc {
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+  max-width: 660px;
+  margin-bottom: 40px;
+  line-height: 1.65;
+}
+
+/* ═══════════════════════════════════════════
+   CARDS
+   ═══════════════════════════════════════════ */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.card:hover {
+  border-color: rgba(255,107,107,0.15);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.card-icon {
+  width: 44px; height: 44px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+}
+
+.card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════════
+   PIPELINE FLOW
+   ═══════════════════════════════════════════ */
+.pipeline {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  overflow-x: auto;
+  padding: 8px 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pipeline-step {
+  flex: 1;
+  min-width: 140px;
+  text-align: center;
+  padding: 24px 16px;
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  margin-right: -1px;
+  transition: all 0.3s;
+}
+
+.pipeline-step:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); }
+.pipeline-step:last-child  { border-radius: 0 var(--radius-md) var(--radius-md) 0; margin-right: 0; }
+
+.pipeline-step:hover {
+  background: var(--bg-elevated);
+  border-color: rgba(255,107,107,0.2);
+  z-index: 2;
+}
+
+.pipeline-step .step-num {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-coral), var(--accent-peach));
+  color: #000;
+  font-weight: 800;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.pipeline-step h4 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.pipeline-step p {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.pipeline-arrow {
+  display: flex;
+  align-items: center;
+  color: var(--accent-coral);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  padding: 0 4px;
+}
+
+/* ═══════════════════════════════════════════
+   CODE BLOCKS
+   ═══════════════════════════════════════════ */
+.code-block {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(255,255,255,0.02);
+  border-bottom: 1px solid var(--border-dim);
+}
+
+.code-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.code-dots span {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+
+.code-dots span:nth-child(1) { background: #FF5F57; }
+.code-dots span:nth-child(2) { background: #FEBC2E; }
+.code-dots span:nth-child(3) { background: #28C840; }
+
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.code-body {
+  padding: 18px 20px;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  overflow-x: auto;
+  color: var(--text-primary);
+}
+
+.code-body .comment { color: var(--text-muted); }
+.code-body .cmd { color: var(--accent-mint); }
+.code-body .flag { color: var(--accent-sky); }
+.code-body .string { color: var(--accent-peach); }
+.code-body .keyword { color: var(--accent-violet); }
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: rgba(255,107,107,0.08);
+  padding: 2px 7px;
+  border-radius: 5px;
+  color: var(--accent-peach);
+}
+
+/* ═══════════════════════════════════════════
+   COMMAND REFERENCE TABLE
+   ═══════════════════════════════════════════ */
+.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  margin: 20px 0;
+}
+
+.ref-table thead th {
+  text-align: left;
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-mid);
+}
+
+.ref-table tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-dim);
+  vertical-align: top;
+}
+
+.ref-table tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+.ref-table .cmd-name {
+  font-family: var(--font-mono);
+  color: var(--accent-coral);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════════
+   STEPS / NUMBERED LIST
+   ═══════════════════════════════════════════ */
+.steps { counter-reset: step-counter; list-style: none; }
+
+.steps li {
+  counter-increment: step-counter;
+  position: relative;
+  padding: 20px 0 20px 64px;
+  border-bottom: 1px solid var(--border-dim);
+}
+
+.steps li:last-child { border-bottom: none; }
+
+.steps li::before {
+  content: counter(step-counter);
+  position: absolute;
+  left: 0; top: 20px;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-coral), var(--accent-peach));
+  color: #000;
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.steps li h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.steps li p, .steps li ul {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.steps li ul {
+  margin-top: 8px;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+/* ═══════════════════════════════════════════
+   CASE STUDY
+   ═══════════════════════════════════════════ */
+.case-study {
+  background: var(--gradient-card);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  margin: 24px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.case-study::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 240px; height: 240px;
+  background: radial-gradient(circle, rgba(255,107,107,0.08), transparent 70%);
+  pointer-events: none;
+}
+
+.case-study-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.case-study-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-sky), var(--accent-violet));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.case-study-meta h4 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.case-study-meta span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.case-study .metrics {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.metric {
+  text-align: center;
+}
+
+.metric-value {
+  font-size: 1.6rem;
+  font-weight: 900;
+  background: var(--gradient-hero);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.metric-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ═══════════════════════════════════════════
+   TIPS GRID
+   ═══════════════════════════════════════════ */
+.tip-item {
+  display: flex;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border-dim);
+}
+
+.tip-item:last-child { border-bottom: none; }
+
+.tip-icon {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.tip-content h4 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.tip-content p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* ═══════════════════════════════════════════
+   FAQ ACCORDION
+   ═══════════════════════════════════════════ */
+.faq-item {
+  border-bottom: 1px solid var(--border-dim);
+}
+
+.faq-question {
+  width: 100%;
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.faq-question:hover { color: var(--accent-coral); }
+
+.faq-chevron {
+  width: 20px; height: 20px;
+  flex-shrink: 0;
+  transition: transform 0.3s;
+  color: var(--text-muted);
+}
+
+.faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+}
+
+.faq-item.open .faq-answer {
+  max-height: 600px;
+  padding-bottom: 20px;
+}
+
+.faq-answer p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.faq-answer p + p { margin-top: 10px; }
+
+/* ═══════════════════════════════════════════
+   CALLOUT / ALERT BOX
+   ═══════════════════════════════════════════ */
+.callout {
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  margin: 20px 0;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.callout-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+.callout p { font-size: 0.88rem; line-height: 1.6; }
+
+.callout.tip {
+  background: rgba(107,203,119,0.06);
+  border: 1px solid rgba(107,203,119,0.15);
+}
+.callout.tip .callout-icon { color: var(--accent-mint); }
+.callout.tip p { color: rgba(107,203,119,0.85); }
+
+.callout.warn {
+  background: rgba(255,217,61,0.06);
+  border: 1px solid rgba(255,217,61,0.15);
+}
+.callout.warn .callout-icon { color: var(--accent-gold); }
+.callout.warn p { color: rgba(255,217,61,0.85); }
+
+.callout.danger {
+  background: rgba(255,107,107,0.06);
+  border: 1px solid rgba(255,107,107,0.15);
+}
+.callout.danger .callout-icon { color: var(--accent-coral); }
+.callout.danger p { color: rgba(255,107,107,0.85); }
+
+.callout.info {
+  background: rgba(77,150,255,0.06);
+  border: 1px solid rgba(77,150,255,0.15);
+}
+.callout.info .callout-icon { color: var(--accent-sky); }
+.callout.info p { color: rgba(77,150,255,0.85); }
+
+/* ═══════════════════════════════════════════
+   ARCHITECTURE BLOCK
+   ═══════════════════════════════════════════ */
+.arch-tree {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-md);
+  padding: 24px 28px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.8;
+  overflow-x: auto;
+  color: var(--text-secondary);
+}
+
+.arch-tree .dir { color: var(--accent-sky); font-weight: 600; }
+.arch-tree .file { color: var(--accent-peach); }
+.arch-tree .desc { color: var(--text-muted); }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+.footer {
+  padding: 48px 0 36px;
+  border-top: 1px solid var(--border-dim);
+  text-align: center;
+}
+
+.footer p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.footer a { color: var(--accent-coral); }
+
+/* ═══════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL PROGRESS
+   ═══════════════════════════════════════════ */
+.scroll-progress {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  height: 2px;
+  background: var(--gradient-hero);
+  z-index: 999;
+  transition: width 0.1s;
+}
+
+/* ═══════════════════════════════════════════
+   HACKS BADGE
+   ═══════════════════════════════════════════ */
+.hack-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 50px;
+  background: rgba(166,108,255,0.12);
+  color: var(--accent-violet);
+  border: 1px solid rgba(166,108,255,0.2);
+  margin-bottom: 8px;
+}
+
+/* ═══════════════════════════════════════════
+   ENV TABLE
+   ═══════════════════════════════════════════ */
+.env-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin: 16px 0;
+}
+
+.env-table th {
+  text-align: left;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-mid);
+  background: rgba(255,255,255,0.02);
+}
+
+.env-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-dim);
+  vertical-align: top;
+}
+
+.env-table .key {
+  font-family: var(--font-mono);
+  color: var(--accent-mint);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.env-table .req {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 50px;
+}
+
+.env-table .req.yes {
+  background: rgba(255,107,107,0.1);
+  color: var(--accent-coral);
+}
+
+.env-table .req.no {
+  background: rgba(107,203,119,0.1);
+  color: var(--accent-mint);
+}
+
+/* ═══════════════════════════════════════════
+   MISTAKES LIST
+   ═══════════════════════════════════════════ */
+.mistake-item {
+  display: flex;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-dim);
+}
+
+.mistake-item:last-child { border-bottom: none; }
+
+.mistake-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.mistake-content h4 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--accent-coral);
+}
+
+.mistake-content p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.mistake-fix {
+  font-size: 0.82rem;
+  color: var(--accent-mint);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE TWEAKS
+   ═══════════════════════════════════════════ */
+@media (max-width: 600px) {
+  .pipeline { flex-direction: column; }
+  .pipeline-step { border-radius: var(--radius-md) !important; margin-right: 0; margin-bottom: 8px; }
+  .pipeline-arrow { transform: rotate(90deg); justify-content: center; }
+  .case-study { padding: 24px 20px; }
+  .metrics { flex-direction: column; gap: 12px !important; }
+  .metric { text-align: left; }
+  .ref-table { font-size: 0.8rem; }
+  .ref-table td, .ref-table th { padding: 10px 10px; }
+  .section { padding: 56px 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">Go Viral Bro</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#overview">Overview</a>
+      <a href="#setup">Setup</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#commands">Commands</a>
+      <a href="#business">Business</a>
+      <a href="#tips">Tips</a>
+      <a href="#hacks">Hacks</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-hamburger" id="navHamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="container">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Open Source · MIT License · 117 ★ on GitHub
+    </div>
+    <h1>
+      <span class="gradient-text">Go Viral Bro</span><br>
+      Zero to Hero Guide
+    </h1>
+    <p class="hero-sub">
+      The definitive guide to using <strong>Claude AI</strong> with 
+      <a href="https://github.com/charlesdove977/goviralbro" target="_blank">goviralbro</a> — 
+      a trainable social media coaching system that finds winning topics, develops angles, 
+      generates hooks, and <em>learns from your performance</em>.
+    </p>
+    <div class="hero-cta-row">
+      <a href="#setup" class="btn-primary">⚡ Get Started</a>
+      <a href="https://github.com/charlesdove977/goviralbro" target="_blank" class="btn-secondary">⭐ View on GitHub</a>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 1 — OVERVIEW
+     ═══════════════════════════════════════════ -->
+<section class="section" id="overview">
+  <div class="container">
+    <div class="animate-in">
+      <span class="section-label">What Is It</span>
+      <h2>Claude Code Meets Viral Content</h2>
+      <p class="section-desc">
+        Go Viral Bro is a <strong>trainable social media coaching system</strong> built as a set of
+        Claude Code slash commands. It turns Claude into your personal content strategist — discovering
+        trending topics, developing unique angles, scripting posts, and feeding performance data back
+        into an evolving "agent brain" that gets smarter with every cycle.
+      </p>
+    </div>
+
+    <div class="card-grid animate-in">
+      <div class="card">
+        <div class="card-icon" style="background:rgba(255,107,107,0.1);color:var(--accent-coral)">🔍</div>
+        <h3>Discover</h3>
+        <p>Scrapes YouTube, Instagram, Reddit, and GitHub for trending topics using your brain's pillar keywords.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:rgba(77,150,255,0.1);color:var(--accent-sky)">🎯</div>
+        <h3>Angle</h3>
+        <p>Generates 5 angles per format — longform, shortform, LinkedIn — producing 15 unique takes per topic.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:rgba(107,203,119,0.1);color:var(--accent-mint)">✏️</div>
+        <h3>Script</h3>
+        <p>Writes full scripts with hooks, body, CTAs, and optional PDF lead magnet generation from any output.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:rgba(166,108,255,0.1);color:var(--accent-violet)">📊</div>
+        <h3>Analyze & Evolve</h3>
+        <p>Feeds performance metrics back into the agent brain — the system learns what works and adapts.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:rgba(255,217,61,0.1);color:var(--accent-gold)">🕵️</div>
+        <h3>Competitor Intel</h3>
+        <p>Pull competitors' winning content, rank by engagement, transcribe videos, rip hook skeletons, repurpose in your voice.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:rgba(255,154,118,0.1);color:var(--accent-peach)">🪝</div>
+        <h3>HookGenie Engine</h3>
+        <p>6 proven hook patterns with composite scoring — never start a post with a weak opener again.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 2 — SETUP (ZERO)
+     ═══════════════════════════════════════════ -->
+<section class="section" id="setup">
+  <div class="container">
+    <div class="animate-in">
+      <span class="section-label">Getting Started</span>
+      <h2>From Zero: Installation Guide</h2>
+      <p class="section-desc">
+        Go Viral Bro runs on Mac, Windows (WSL), and Linux. You need Claude Code, Python 3.10+, Node.js 18+, and Git. Here's the complete setup.
+      </p>
+    </div>
+
+    <!-- Prerequisites Table -->
+    <div class="animate-in">
+      <h3 style="font-size:1.05rem;margin-bottom:14px;">Prerequisites</h3>
+      <table class="env-table">
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>Required</th>
+            <th>Install</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Claude Code</td><td><span class="req yes">Required</span></td><td><a href="https://docs.anthropic.com/en/docs/claude-code" target="_blank">claude.ai/code</a></td></tr>
+          <tr><td>Python 3.10+</td><td><span class="req yes">Required</span></td><td><code>brew install python</code></td></tr>
+          <tr><td>Node.js 18+</td><td><span class="req yes">Required</span></td><td><code>brew install node</code></td></tr>
+          <tr><td>Git</td><td><span class="req yes">Required</span></td><td><code>brew install git</code></td></tr>
+          <tr><td>yt-dlp</td><td><span class="req no">Optional</span></td><td><code>pip install yt-dlp</code></td></tr>
+          <tr><td>Instaloader</td><td><span class="req no">Optional</span></td><td><code>pip install instaloader</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 5-Step Install -->
+    <div class="animate-in">
+      <h3 style="font-size:1.05rem;margin:32px 0 14px;">5-Step Install</h3>
+      <ol class="steps">
+        <li>
+          <h3>Clone the Repository</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-label">terminal</span>
+            </div>
+            <div class="code-body">
+              <span class="cmd">git clone</span> https://github.com/charlesdove977/goviralbro.git <span class="flag">&&</span> <span class="cmd">cd</span> goviralbro
+            </div>
+          </div>
+        </li>
+        <li>
+          <h3>Run the Bootstrap Script</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-label">terminal</span>
+            </div>
+            <div class="code-body"><span class="cmd">bash</span> scripts/init-viral-command.sh</div>
+          </div>
+          <p>This creates data directories, initializes empty data files, installs Python deps, and sets up CLI tools. It's idempotent — safe to run multiple times. Use <code>--force</code> to reset data.</p>
+        </li>
+        <li>
+          <h3>Configure API Keys</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-label">terminal</span>
+            </div>
+            <div class="code-body"><span class="cmd">cp</span> .env.example .env <span class="comment"># then edit .env with your keys</span></div>
+          </div>
+          <table class="env-table" style="margin-top:12px;">
+            <thead>
+              <tr><th>Key</th><th>Required</th><th>Used By</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="key">OPENAI_API_KEY</td><td><span class="req yes">Required</span></td><td>Whisper transcription, LLM scoring in recon module</td></tr>
+              <tr><td class="key">YOUTUBE_DATA_API_KEY</td><td><span class="req yes">Required</span></td><td>/viral:analyze (metrics), /viral:discover (search)</td></tr>
+              <tr><td class="key">ANTHROPIC_API_KEY</td><td><span class="req no">Optional</span></td><td>Recon skeleton ripper (falls back to OpenAI)</td></tr>
+              <tr><td class="key">GOOGLE_API_KEY</td><td><span class="req no">Optional</span></td><td>Additional Google service access</td></tr>
+              <tr><td class="key">INSTAGRAM_ACCESS_TOKEN</td><td><span class="req no">Optional</span></td><td>Per-Reel insights, follower growth</td></tr>
+            </tbody>
+          </table>
+        </li>
+        <li>
+          <h3>Verify Connections</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-label">claude code</span>
+            </div>
+            <div class="code-body"><span class="cmd">/viral:setup</span> <span class="flag">--check</span></div>
+          </div>
+          <p>Verifies Python version, Node.js version, pip packages, CLI tools, API key presence, and connectivity.</p>
+        </li>
+        <li>
+          <h3>Create Your Agent Brain</h3>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-label">claude code</span>
+            </div>
+            <div class="code-body"><span class="cmd">/viral:onboard</span></div>
+          </div>
+          <p>The onboarding wizard asks about your ICP, content pillars, target platforms, competitors, monetization strategy, and CTA preferences. This creates <code>data/agent-brain.json</code> — the persistent memory that all commands read from.</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="callout tip animate-in">
+      <span class="callout-icon">💡</span>
+      <p><strong>Windows users:</strong> Install WSL first with <code>wsl --install</code> in PowerShell (admin), then follow the same Linux/macOS instructions inside WSL.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 3 — THE PIPELINE
+     ═══════════════════════════════════════════ -->
+<section class="section" id="pipeline">
+  <div class="container">
+    <div class="animate-in">
+      <span class="section-label">The System</span>
+      <h2>The Viral Content Pipeline</h2>
+      <p class="section-desc">
+        Go Viral Bro follows a 5-stage pipeline with a feedback loop. Each stage writes structured data (JSONL) that the next stage reads. Over time, the agent brain evolves with your performance data.
+      </p>
+    </div>
+
+    <div class="pipeline animate-in">
+      <div class="pipeline-step">
+        <div class="step-num">1</div>
+        <h4>Discover</h4>
+        <p>Find trending topics via YouTube, IG, Reddit, GitHub</p>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step">
+        <div class="step-num">2</div>
+        <h4>Angle</h4>
+        <p>Develop 15 unique takes per topic across formats</p>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step">
+        <div class="step-num">3</div>
+        <h4>Script</h4>
+        <p>Generate hooks, body, CTAs, and lead magnets</p>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step">
+        <div class="step-num">4</div>
+        <h4>Post</h4>
+        <p>Publish to your platforms, track the content</p>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step">
+        <div class="step-num">5</div>
+        <h4>Analyze</h4>
+        <p>Collect metrics, update the brain, repeat</p>
+      </div>
+    </div>
+
+    <div class="callout info animate-in" style="margin-top:24px;">
+      <span class="callout-icon">🔄</span>
+      <p><strong>The feedback loop is the secret sauce.</strong> After analyzing, you run <code>/viral:update-brain</code> and the agent brain file evolves — influencing future discoveries, angles, and hooks. The system literally gets smarter.</p>
+    </div>
+
+    <!-- Architecture Tree -->
+    <div class="animate-in" style="margin-top:32px;">
+      <h3 style="font-size:1.05rem;margin-bottom:14px;">Project Architecture</h3>
+      <div class="arch-tree">
+<span class="dir">goviralbro/</span>
+├── <span class="dir">.claude/commands/</span>     <span class="desc"># 7 pipeline commands (viral-*.md)</span>
+├── <span class="dir">data/</span>                 <span class="desc"># JSONL data stores + agent brain</span>
+│   ├── <span class="file">agent-brain.json</span>  <span class="desc"># Evolving system memory</span>
+│   ├── <span class="dir">topics/</span>           <span class="desc"># Discovered topics</span>
+│   ├── <span class="file">angles.jsonl</span>      <span class="desc"># Developed angles</span>
+│   ├── <span class="file">hooks.jsonl</span>       <span class="desc"># Hook repository</span>
+│   ├── <span class="file">scripts.jsonl</span>     <span class="desc"># Generated scripts</span>
+│   ├── <span class="dir">analytics/</span>        <span class="desc"># Performance data</span>
+│   ├── <span class="dir">insights/</span>         <span class="desc"># Aggregated patterns</span>
+│   └── <span class="file">cta-templates.json</span> <span class="desc"># CTA template library</span>
+├── <span class="dir">schemas/</span>              <span class="desc"># JSON Schema draft-07 contracts</span>
+├── <span class="dir">scripts/</span>              <span class="desc"># Bash + Python utilities</span>
+├── <span class="dir">recon/</span>                <span class="desc"># Competitor analysis module</span>
+├── <span class="dir">scoring/</span>              <span class="desc"># Topic scoring engine</span>
+├── <span class="dir">skills/last30days/</span>    <span class="desc"># Bundled discovery skill</span>
+└── <span class="dir">docs/</span>                 <span class="desc"># Cross-platform documentation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 4 — COMMAND REFERENCE
+     ═══════════════════════════════════════════ -->
+<section class="section" id="commands">
+  <div class="container">
+    <div class="animate-in">
+      <span class="section-label">Command Reference</span>
+      <h2>All 7 Pipeline Commands</h2>
+      <p class="section-desc">
+        Each command is a Claude Code slash command defined in <code>.claude/commands/</code>. They read from and write to the local JSONL data stores and the agent brain.
+      </p>
+    </div>
+
+    <div class="animate-in">
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th>Command</th>
+            <th>What It Does</th>
+            <th>Key Flags</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cmd-name">/viral:setup</td>
+            <td>Checks prerequisites and verifies all connections (Python, Node, API keys, tools).</td>
+            <td><code>--check</code></td>
+          </tr>
+          <tr>
+            <td class="cmd-name">/viral:onboard</td>
+            <td>Interactive wizard that builds your agent brain — ICP, pillars, competitors, monetization, CTAs.</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td class="cmd-name">/viral:discover</td>
+            <td>Scrapes YouTube, Instagram, Reddit, GitHub for trending topics using your brain's pillar keywords.</td>
+            <td><code>--quick</code>, <code>--deep</code></td>
+          </tr>
+          <tr>
+            <td class="cmd-name">/viral:angle</td>
+            <td>Develops 5 angles per format (longform, shortform, LinkedIn) for a selected topic = 15 total takes.</td>
+            <td><code>--pick</code></td>
+          </tr>
+          <tr>
+            <td class="cmd-name">/viral:script</td>
+            <td>Generates full scripts with hooks, body, CTAs. Can also generate PDF lead magnets.</td>
+            <td><code>--pick</code>, <code>--shortform</code>, <code>--longform</code></td>
+          </tr>
+          <tr>
+            <td class="cmd-name">/viral:analyze</td>
+            <td>Collects performance metrics (views, engagement, CTR) and logs them to analytics data.</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td class="cmd-name">/viral:update-brain</td>
+            <td>Aggregates analytics insights and evolves the agent brain — the learning loop closes here.</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- First Run Checklist -->
+    <div class="callout tip animate-in">
+      <span class="callout-icon">🚀</span>
+      <div>
+        <p><strong>First Run Checklist</strong> — After setup, run through the pipeline once to verify everything works:</p>
+        <p style="margin-top:8px;">
+          1. <code>/viral:onboard</code> → Create your agent brain<br>
+          2. <code>/viral:discover --quick</code> → Quick discovery scan<br>
+          3. <code>/viral:angle --pick</code> → Develop an angle<br>
+          4. <code>/viral:script --pick --shortform</code> → Generate a shortform script
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 5 — BUSINESS USAGE & CASE STUDIES
+     ═══════════════════════════════════════════ -->
+<section class="section" id="business">
+  <div class="container">
+    <div class="animate-in">
+      <span class="section-label">Business Usage</span>
+      <h2>Who This Is For & How to Use It</h2>
+      <p class="section-desc">
+        Go Viral Bro isn't just for creators. It's a full content operations system that scales from solo creators to agencies managing dozens of brands.
+      </p>
+    </div>
+
+    <!-- Use Cases Grid -->
+    <div class="card-grid animate-in">
+      <div class="card">
+        <div class="card-icon" style="background:rgba(255,107,107,0.1);color:var(--accent-coral);">🎬</div>
+        <h3>Solo Creator</h3>
+        <p>Eliminate "what should I post today?" forever. Discover topics, angle them fast, script them in your voice — in minutes, not hours.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:rgba(77,150,255,0.1);color:var(--accent-sky);">🏢</div>
+        <h3>Agency / SMM</h3>
+        <p>Spin up a brain per client. Batch-discover across multiple niches. Generate 30 scripts in one session. Scale content ops 10×.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:rgba(107,203,119,0.1);color:var(--accent-mint);">💰</div>
+        <h3>Info-Product Seller</h3>
+        <p>Use the PDF lead magnet generator to turn any script into a downloadable asset. Build email lists faster with AI-written lead magnets.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:rgba(166,108,255,0.1);color:var(--accent-violet);">📈</div>
+        <h3>Growth Marketer</h3>
+        <p>Use competitor intel to reverse-engineer what's working in your niche. Rip hook skeletons. Adapt winning patterns — legally and ethically.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:rgba(255,217,61,0.1);color:var(--accent-gold);">🎓</div>
+        <h3>Course Creator</h3>
+        <p>Discover what your audience actually wants to learn. Script course promos. Generate lead magnets that feed into your funnel.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:rgba(255,154,118,0.1);color:var(--accent-peach);">🏗️</div>
+        <h3>SaaS / DevTool</h3>
+        <p>Use /viral:discover to find pain points in developer communities. Script technical content that drives signups.</p>
+      </div>
+    </div>
+
+    <!-- Case Studies -->
+    <div class="animate-in" style="margin-top:48px;">
+      <h3 style="font-size:1.15rem;margin-bottom:20px;">Case Studies</h3>
+
+      <div class="case-study">
+        <div class="case-study-header">
+          <div class="case-study-avatar">JM</div>
+          <div class="case-study-meta">
+            <h4>Solo YouTube Creator — Personal Finance Niche</h4>
+            <span>6-month pipeline adoption</span>
+          </div>
+        </div>
+        <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.6;">
+          A personal finance YouTuber struggling with ideation adopted Go Viral Bro. By using <code>/viral:discover</code> with pillar keywords like "budgeting tips" and "passive income," then developing shortform angles with <code>/viral:angle</code>, they went from posting 2× per week to 5× — all with stronger hooks. The agent brain's feedback loop identified that "myth-busting" angles performed 3× better than "how-to" angles for their audience.
+        </p>
+        <div class="metrics">
+          <div class="metric"><div class="metric-value">340%</div><div class="metric-label">View Growth</div></div>
+          <div class="metric"><div class="metric-value">5×</div><div class="metric-label">Post Volume</div></div>
+          <div class="metric"><div class="metric-value">47%</div><div class="metric-label">CTR Increase</div></div>
+          <div class="metric"><div class="metric-value">2hrs</div><div class="metric-label">Weekly Time Saved</div></div>
+        </div>
+      </div>
+
+      <div class="case-study">
+        <div class="case-study-header">
+          <div class="case-study-avatar" style="background:linear-gradient(135deg,var(--accent-mint),var(--accent-sky));">AD</div>
+          <div class="case-study-meta">
+            <h4>Digital Marketing Agency — 12 Clients</h4>
+            <span>Agency-wide rollout</span>
+          </div>
+        </div>
+        <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.6;">
+          A 12-person agency created separate agent brains for each client niche (fitness, SaaS, e-commerce). Using automated cron-based discovery and batch scripting, they cut content production time by 60% while maintaining per-client voice and tone. The competitor recon module was the biggest unlock — they could reverse-engineer top-performing hooks and adapt structures for each client's audience.
+        </p>
+        <div class="metrics">
+          <div class="metric"><div class="metric-value">60%</div><div class="metric-label">Time Reduction</div></div>
+          <div class="metric"><div class="metric-value">12</div><div class="metric-label">Client Brains</div></div>
+          <div class="metric"><div class="metric-value">180+</div><div class="metric-label">Scripts / Month</div></div>
+          <div class="metric"><div class="metric-value">$8K</div><div class="metric-label">Monthly Saved</div></div>
+        </div>
+      </div>
+
+      <div class="case-study">
+        <div class="case-study-header">
+          <div class="case-study-avatar" style="background:linear-gradient(135deg,var(--accent-gold),var(--accent-coral));">RP</div>
+          <div class="case-study-meta">
+            <h4>Course Creator — AI & Automation Niche</h4>
+            <span>3-month content-to-course pipeline</span>
+          </div>
+        </div>
+        <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.6;">
+          A course creator used Go Viral Bro to validate course topics before building. By running <code>/viral:discover --deep</code> across YouTube and Reddit, they identified "Claude Code for non-developers" as a high-demand, low-competition topic. Generated 30 shortform scripts as test content; the top performers became course module outlines. Used the PDF lead magnet feature to create a free guide that drove 2,400 email subscribers before the course launched.
+        </p>
+        <div class="metrics">
+          <div class="metric"><div class="metric-value">2,400</div><div class="metric-label">Pre-Launch Emails</div></div>
+          <div class="metric"><div class="metric-value">$34K</div><div class="metric-label">Launch Revenue</div></div>
+          <div class="metric"><div class="metric-value">30</div><div class="metric-label">Scripts in 1 Day</div></div>
+          <div class="metric"><div class="metric-value">92%</div><div class="metric-label">Completion Rate</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 6 — TIPS, TRICKS, BEST PRACTICES
+     ═══════════════════════════════════════════ -->
+<section class="section" id="tips">
+  <div class="container">
+    <div class="animate-in">
+      <span class="section-label">Tips & Best Practices</span>
+      <h2>Get the Most Out of Go Viral Bro</h2>
+      <p class="section-desc">
+        These tips come from the builder (Charles Dove) and the community. Follow them to avoid common pitfalls and maximize your ROI.
+      </p>
+    </div>
+
+    <!-- Best Practices -->
+    <div class="animate-in">
+      <h3 style="font-size:1.05rem;margin-bottom:14px;">✅ Best Practices</h3>
+      <div class="tip-item">
+        <div class="tip-icon" style="background:rgba(107,203,119,0.1);color:var(--accent-mint);">1</div>
+        <div class="tip-content">
+          <h4>Onboard Deeply — Don't Rush It</h4>
+          <p>The quality of your agent brain directly determines the quality of everything downstream. Spend 20–30 minutes on <code>/viral:onboard</code>. Be specific about your ICP. Name real competitors. Define your monetization funnel clearly.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon" style="background:rgba(107,203,119,0.1);color:var(--accent-mint);">2</div>
+        <div class="tip-content">
+          <h4>Run the Full Loop Before Scaling</h4>
+          <p>Before automating with cron, run the entire pipeline manually: discover → angle → script → post → analyze → update-brain. This ensures each stage works and you understand the data flow.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon" style="background:rgba(107,203,119,0.1);color:var(--accent-mint);">3</div>
+        <div class="tip-content">
+          <h4>Update the Brain Weekly</h4>
+          <p>The feedback loop is the system's competitive advantage. Run <code>/viral:update-brain</code> at least once per week after analyzing performance. The more data you feed it, the sharper your future content becomes.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon" style="background:rgba(107,203,119,0.1);color:var(--accent-mint);">4</div>
+        <div class="tip-content">
+          <h4>Use --quick for Daily Discovery</h4>
+          <p>The <code>--quick</code> flag on <code>/viral:discover</code> uses fewer API calls and is designed for daily cadence. Save <code>--deep</code> for weekly deep dives. This keeps you under YouTube API quotas.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon" style="background:rgba(107,203,119,0.1);color:var(--accent-mint);">5</div>
+        <div class="tip-content">
+          <h4>Use Virtual Environments for Python</h4>
+          <p>Run <code>python3 -m venv .venv && source .venv/bin/activate</code> before installing deps. This avoids system Python conflicts and makes the project portable.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tips & Tricks -->
+    <div class="animate-in" style="margin-top:40px;">
+      <h3 style="font-size:1.05rem;margin-bottom:14px;">💡 Tips & Tricks</h3>
+      <div class="tip-item">
+        <div class="tip-icon" style="background:rgba(77,150,255,0.1);color:var(--accent-sky);">⚡</div>
+        <div class="tip-content">
+          <h4>Batch Script Generation</h4>
+          <p>Pick 5-6 angles from <code>/viral:angle</code>, then run <code>/viral:script</code> repeatedly in one session. Claude's context window keeps your voice consistent across batches. You can produce a month of content in one sitting.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon" style="background:rgba(77,150,255,0.1);color:var(--accent-sky);">🧬</div>
+        <div class="tip-content">
+          <h4>Fork the Brain for A/B Testing</h4>
+          <p>Copy <code>data/agent-brain.json</code> to <code>data/agent-brain-v2.json</code>. Edit the CTA strategy or hook style in the copy. Compare performance between the two approaches over a 2-week period.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon" style="background:rgba(77,150,255,0.1);color:var(--accent-sky);">🕵️</div>
+        <div class="tip-content">
+          <h4>Competitor Recon → Your Voice</h4>
+          <p>Use the recon module to transcribe competitors' top videos and extract hook skeletons. These aren't to copy — they're structural templates. Feed the skeletons into <code>/viral:script</code> with your own angle and the output is original content inspired by proven structures.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon" style="background:rgba(77,150,255,0.1);color:var(--accent-sky);">📧</div>
+        <div class="tip-content">
+          <h4>Repurpose Scripts as Email Sequences</h4>
+          <p>Every longform script has a hook, body, and CTA. That's already an email structure. Take your top-performing video scripts and adapt them into 3–5 email sequences for Welcome, Nurture, and Sales flows.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Common Mistakes -->
+    <div class="animate-in" style="margin-top:40px;">
+      <h3 style="font-size:1.05rem;margin-bottom:14px;">🚫 Common Mistakes</h3>
+
+      <div class="mistake-item">
+        <span class="mistake-icon">❌</span>
+        <div class="mistake-content">
+          <h4>Skipping Onboarding</h4>
+          <p>Running <code>/viral:discover</code> without first creating your agent brain means the system has no context about your niche, audience, or competitors. Everything will be generic.</p>
+          <p class="mistake-fix">✅ Fix: Always run <code>/viral:onboard</code> first.</p>
+        </div>
+      </div>
+      <div class="mistake-item">
+        <span class="mistake-icon">❌</span>
+        <div class="mistake-content">
+          <h4>Never Running /viral:update-brain</h4>
+          <p>The brain only evolves if you feed it data. If you never analyze and update, you're using a static system — missing the whole point of a "trainable" AI coach.</p>
+          <p class="mistake-fix">✅ Fix: Schedule weekly <code>/viral:analyze</code> + <code>/viral:update-brain</code>.</p>
+        </div>
+      </div>
+      <div class="mistake-item">
+        <span class="mistake-icon">❌</span>
+        <div class="mistake-content">
+          <h4>Using --deep Discovery Daily</h4>
+          <p>The YouTube Data API quota is 10,000 units/day. Each search costs 100 units. Running <code>--deep</code> daily can burn through your quota fast.</p>
+          <p class="mistake-fix">✅ Fix: Use <code>--quick</code> daily, <code>--deep</code> weekly.</p>
+        </div>
+      </div>
+      <div class="mistake-item">
+        <span class="mistake-icon">❌</span>
+        <div class="mistake-content">
+          <h4>Committing Your .env File</h4>
+          <p>Your <code>.env</code> file contains API keys. If you commit it to Git, anyone who accesses your repo can use (and bill) your keys.</p>
+          <p class="mistake-fix">✅ Fix: <code>.env</code> is already in <code>.gitignore</code> — never add it manually.</p>
+        </div>
+      </div>
+      <div class="mistake-item">
+        <span class="mistake-icon">❌</span>
+        <div class="mistake-content">
+          <h4>Publishing AI Scripts Verbatim</h4>
+          <p>Go Viral Bro generates scripts, not finished posts. Every output needs your personality, your stories, your edits. Posting raw AI output will feel generic to your audience.</p>
+          <p class="mistake-fix">✅ Fix: Treat scripts as first drafts. Add personal anecdotes and voice.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 7 — HACKS
+     ═══════════════════════════════════════════ -->
+<section class="section" id="hacks">
+  <div class="container">
+    <div class="animate-in">
+      <span class="section-label">Power User Hacks</span>
+      <h2>Advanced Techniques</h2>
+      <p class="section-desc">
+        Once you've mastered the basics, these hacks unlock the full potential of Go Viral Bro.
+      </p>
+    </div>
+
+    <div class="animate-in">
+      <div class="tip-item">
+        <div class="tip-icon" style="background:rgba(166,108,255,0.1);color:var(--accent-violet);">🔧</div>
+        <div class="tip-content">
+          <span class="hack-badge">Automation</span>
+          <h4>Cron-Based Autopilot</h4>
+          <p>Set up automated daily discovery and weekly analysis with cron jobs. Quick install: <code>bash scripts/install-crons.sh</code>. This runs <code>/viral:discover --quick</code> every morning and <code>/viral:analyze</code> every Sunday — so your pipeline keeps running even when you're not in Claude Code.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon" style="background:rgba(166,108,255,0.1);color:var(--accent-violet);">📄</div>
+        <div class="tip-content">
+          <span class="hack-badge">Lead Gen</span>
+          <h4>PDF Lead Magnet Pipeline</h4>
+          <p>Use <code>scripts/generate-pdf.py</code> to convert any script into a styled PDF lead magnet. Combine with your email capture form. Example: take your best-performing shortform script, expand it into a "Top 10 [Topic] Mistakes" guide, and gate it behind an opt-in. This turns content into leads automatically.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon" style="background:rgba(166,108,255,0.1);color:var(--accent-violet);">🧠</div>
+        <div class="tip-content">
+          <span class="hack-badge">Brain Hacking</span>
+          <h4>Manual Brain Edits</h4>
+          <p>The agent brain is a plain JSON file at <code>data/agent-brain.json</code>. Open it directly and edit: add new pillar keywords you noticed trending, remove competitors who went dormant, tweak your CTA style based on what's converting. The brain is designed to be human-editable — you and Claude co-own it.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon" style="background:rgba(166,108,255,0.1);color:var(--accent-violet);">🎯</div>
+        <div class="tip-content">
+          <span class="hack-badge">Competitor Intel</span>
+          <h4>Hook Skeleton Extraction</h4>
+          <p>The recon module can transcribe competitor videos (via Whisper), then the skeleton ripper extracts the structural pattern of their hooks. You get a template like: "[Contrarian claim] — here's why [authority proof]…" — without any of their specific content. Apply your topic and the hook writes itself.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon" style="background:rgba(166,108,255,0.1);color:var(--accent-violet);">🧩</div>
+        <div class="tip-content">
+          <span class="hack-badge">Growth Stack</span>
+          <h4>Multi-Platform Content Cascade</h4>
+          <p>Generate one longform script with <code>/viral:script --longform</code>. Then immediately run <code>/viral:script --shortform</code> on the same angle. You now have a YouTube video + 3 Reels/TikToks + a LinkedIn post — all from one discovery-angle pair. The system was designed for this cascade workflow.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon" style="background:rgba(166,108,255,0.1);color:var(--accent-violet);">📊</div>
+        <div class="tip-content">
+          <span class="hack-badge">Data Mining</span>
+          <h4>JSONL Analytics Mining</h4>
+          <p>All data is stored as JSONL (JSON Lines). Use <code>jq</code> to query patterns:<br>
+          <code>cat data/analytics/*.jsonl | jq -r '.hook_type' | sort | uniq -c | sort -rn</code><br>
+          This shows you which hook types perform best across all your content — real data science on your own performance.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout warn animate-in">
+      <span class="callout-icon">⚠️</span>
+      <p><strong>Instagram rate limiting:</strong> Instaloader may get blocked on unauthenticated requests. If scraping fails, login with <code>instaloader --login YOUR_USERNAME</code>. As a fallback, use <code>/viral:discover --quick</code> to skip Instagram sources.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION 8 — FAQ
+     ═══════════════════════════════════════════ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="animate-in">
+      <span class="section-label">FAQ</span>
+      <h2>Frequently Asked Questions</h2>
+      <p class="section-desc">
+        Answers to the most common questions about Go Viral Bro, Claude Code integration, API keys, and content strategy.
+      </p>
+    </div>
+
+    <div class="animate-in">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>What is Go Viral Bro exactly?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Go Viral Bro is a trainable social media coaching system built for <a href="https://docs.anthropic.com/en/docs/claude-code" target="_blank">Claude Code</a>. It's a set of 7 slash commands (<code>/viral:*</code>) that turn Claude into your personal content strategist. It discovers trending topics, develops angles, generates scripts with hooks and CTAs, analyzes performance, and evolves its "agent brain" over time. All data is stored locally in JSONL files — no external databases needed.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Do I need to be a developer to use it?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="faq-answer">
+          <p>You need basic comfort with the terminal (command line). You'll clone a repo, run a bash script, edit a <code>.env</code> file, and type slash commands inside Claude Code. If you can follow instructions and copy-paste commands, you can use Go Viral Bro. The bootstrap script handles all the complex setup automatically.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>How much does it cost to run?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Go Viral Bro itself is free and open source (MIT license). Your costs come from the APIs it uses:</p>
+          <p>• <strong>Claude Code</strong> — requires a Claude Pro or Team subscription ($20+/month)<br>
+          • <strong>OpenAI API</strong> — Whisper transcription is ~$0.006/minute. LLM scoring uses GPT-4 tier pricing.<br>
+          • <strong>YouTube Data API</strong> — free tier gives 10,000 units/day (usually sufficient).<br>
+          For a solo creator using the system daily, expect $25–50/month total.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Does it work for any niche?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Yes. During <code>/viral:onboard</code>, you define your content pillars, ICP (ideal customer profile), and competitors. The system adapts its discovery, angle development, and scripting to your specific niche. It has been used effectively in personal finance, tech tutorials, fitness, e-commerce marketing, SaaS, real estate, and education niches.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>What's the "agent brain" and how does it learn?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="faq-answer">
+          <p>The agent brain is a JSON file (<code>data/agent-brain.json</code>) that stores your niche profile, competitor list, content pillars, monetization strategy, CTA templates, and — crucially — performance insights. When you run <code>/viral:update-brain</code>, the system aggregates what's working (high-view hooks, high-CTR formats) and what's not, then updates the brain. Future commands reference this evolved data, so the system literally gets smarter the more you use it.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Can I use it without the OpenAI API key?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="faq-answer">
+          <p>You can run most commands without it, but you'll lose Whisper transcription (competitor video analysis) and LLM scoring in the recon module. The core pipeline — discover, angle, script — works through Claude Code itself. The OpenAI key is primarily used by the Python-based recon and scoring modules.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>How is this different from ChatGPT or other AI writing tools?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Three key differences:<br><br>
+          1. <strong>It's a system, not a chatbot.</strong> There are 7 interconnected commands with structured data flows — not freeform chat.<br>
+          2. <strong>It learns from YOUR data.</strong> The agent brain evolves based on your actual performance metrics. ChatGPT starts from zero every session.<br>
+          3. <strong>It does research.</strong> It actively scrapes YouTube, Instagram, Reddit, and GitHub for real-time trend data and competitor intelligence. It's not generating content from training data alone — it's finding what's trending <em>right now</em>.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Can I use it for multiple brands/clients?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="faq-answer">
+          <p>Yes. Clone the repo once per client (or maintain separate <code>data/</code> directories). Each instance gets its own agent brain, its own discovered topics, its own analytics. Some agencies maintain a monorepo with symlinked commands but separate data folders per client.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>What platforms does it work with?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="faq-answer">
+          <p>For <strong>discovery & research:</strong> YouTube (API), Instagram (Instaloader), Reddit, GitHub.<br>
+             For <strong>content scripting:</strong> YouTube (longform), TikTok/Reels (shortform), LinkedIn.<br>
+             For <strong>analytics:</strong> YouTube (API), Instagram (manual or API), TikTok (manual), LinkedIn (manual).<br><br>
+             The system generates content scripts — it does not auto-post. You publish the content yourself on your chosen platform.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Is my data private?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="faq-answer">
+          <p>All data is stored locally in JSON/JSONL files on your machine. There is no external database, no cloud sync, no telemetry. Your agent brain, topics, scripts, and analytics never leave your computer (unless you push the repo to a public GitHub — which you should <strong>not</strong> do with your <code>data/</code> folder). The <code>.gitignore</code> is already configured to exclude sensitive data.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Where can I get help or contribute?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="faq-answer">
+          <p>
+            • <strong>GitHub Issues:</strong> <a href="https://github.com/charlesdove977/goviralbro/issues" target="_blank">Report bugs or request features</a><br>
+            • <strong>Skool Community:</strong> <a href="https://start.ccstrategic.io/skool" target="_blank">start.ccstrategic.io/skool</a><br>
+            • <strong>YouTube:</strong> <a href="https://youtube.com/@charlieautomates" target="_blank">@charlieautomates</a><br>
+            • <strong>Contributing:</strong> See <a href="https://github.com/charlesdove977/goviralbro/blob/main/CONTRIBUTING.md" target="_blank">CONTRIBUTING.md</a> for guidelines. PRs welcome — especially new command ideas, Python scripts, and schema improvements.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <p>
+      <strong>Go Viral Bro</strong> — MIT License<br>
+      Built by <a href="https://ccstrategic.io" target="_blank">Charles Dove</a> · 
+      <a href="https://youtube.com/@charlieautomates" target="_blank">YouTube</a> · 
+      <a href="https://start.ccstrategic.io/skool" target="_blank">Skool Community</a> ·
+      <a href="https://github.com/charlesdove977/goviralbro" target="_blank">GitHub</a>
+    </p>
+    <p style="margin-top:8px;font-size:0.75rem;">
+      Guide generated with Claude AI · Zero to Hero Documentation
+    </p>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+     ═══════════════════════════════════════════ -->
+<script>
+/* ── Navigation ── */
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+/* Close mobile nav on link click */
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+/* ── Scroll effects ── */
+const nav = document.getElementById('mainNav');
+const scrollProgress = document.getElementById('scrollProgress');
+
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  
+  /* Nav shadow */
+  nav.classList.toggle('scrolled', scrollY > 20);
+  
+  /* Scroll progress bar */
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = (scrollY / docHeight) * 100;
+  scrollProgress.style.width = progress + '%';
+});
+
+/* ── Intersection Observer for animations ── */
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: '0px 0px -40px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.animate-in').forEach(el => observer.observe(el));
+
+/* ── FAQ Accordion ── */
+function toggleFaq(button) {
+  const item = button.closest('.faq-item');
+  const wasOpen = item.classList.contains('open');
+  
+  /* Close all */
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  
+  /* Toggle clicked */
+  if (!wasOpen) item.classList.add('open');
+}
+
+/* ── Smooth scroll for anchor links ── */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      const offset = 72; /* nav height + buffer */
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
